@@ -468,7 +468,6 @@ input[type=file]::file-selector-button { min-height: 38px; margin-right: 10px; p
 .sc { container-type: inline-size; position: relative; display: block; margin-inline: calc(50% - 50vw); color: #5b4250; font-family: var(--f-display); }
 .sc-art { display: block; width: 100%; height: auto; }
 .sc-queue { margin-top: -4px; }
-.sc-win .sc-art { -webkit-mask-image: linear-gradient(#000 88%, #0000); mask-image: linear-gradient(#000 88%, #0000); }
 .sc-t { position: absolute; transform: translateY(-50%); white-space: nowrap; line-height: 1.2; font-weight: 400; }
 .sc-t i { font-style: normal; font-family: var(--f-body); font-weight: 800; margin-left: .35em; }
 .sc-name { -webkit-text-stroke: max(5px, .95cqi) #fff; paint-order: stroke fill; stroke-linejoin: round; overflow: hidden; text-overflow: ellipsis; padding: .12em .14em; margin-left: -.14em; }
@@ -490,22 +489,16 @@ input[type=file]::file-selector-button { min-height: 38px; margin-right: 10px; p
 .sc-king .sc-name { left: 9.8%; top: 41.8%; max-width: 48%; font-size: 6.9cqi; color: #6fa04f; filter: drop-shadow(0 0 .35cqi #b9dd9d); }
 .sc-king .sc-count { left: 34.4%; top: 63.8%; transform: translate(-50%, -50%); font-size: max(11px, 2.3cqi); color: #46733b; }
 .sc-king .sc-go { left: 17%; top: 79.4%; font-size: max(11.5px, 2.65cqi); color: #46733b; }
-/* 자랑왕 (y=908, 높이 366) */
-.sc-win .sc-label { left: 13.4%; top: 18.4%; font-size: max(12px, 2.65cqi); color: #5b4250; }
-.sc-win .sc-name { left: 7.3%; top: 36.8%; max-width: 48%; font-size: 5.6cqi; color: #e0508e; }
-.sc-win .sc-sub { left: 8.2%; top: 54.4%; max-width: 46%; overflow: hidden; text-overflow: ellipsis; font: 700 max(11.5px, 2.5cqi)/1.3 var(--f-body); color: #6d5160; }
-.sc-win .sc-go { left: 18%; top: 74.7%; font-size: max(11.5px, 2.65cqi); color: #c23671; }
 .quick .qk-req { margin-top: 12px; }
-.sc-win + .qk-req { margin-top: 4px; }
 @media (max-width: 479px) { .sc-queue .sc-s1 { left: 23.4%; } .sc-queue .sc-s2 { left: 44.4%; } .sc-queue .sc-s3 { left: 65.9%; } .sc-king .sc-count { left: 34.8%; } }
 @media (min-width: 700px) {
   .quick { gap: 0 20px; }
   .sc { margin-inline: 0; align-self: start; }
-  .sc-queue { grid-column: 1 / -1; }
-  .sc-king, .sc-win { grid-column: span 3; margin-top: 10px; }
+  .sc-queue { grid-column: span 3; margin-top: 0; }
+  .sc-king { grid-column: span 3; margin-top: 8px; }
   .sc-queue .sc-art { -webkit-mask-image: linear-gradient(#000 95%, #0000), linear-gradient(90deg, #0000, #000 2.5%, #000 97.5%, #0000); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 95%, #0000), linear-gradient(90deg, #0000, #000 2.5%, #000 97.5%, #0000); mask-composite: intersect; }
-  .sc-king .sc-art, .sc-win .sc-art { -webkit-mask-image: linear-gradient(#0000, #000 7%, #000 93%, #0000), linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000); -webkit-mask-composite: source-in; mask-image: linear-gradient(#0000, #000 7%, #000 93%, #0000), linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000); mask-composite: intersect; }
-  .quick .qk-req, .sc-win + .qk-req { margin-top: 14px; }
+  .sc-king .sc-art { -webkit-mask-image: linear-gradient(#0000, #000 7%, #000 93%, #0000), linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000); -webkit-mask-composite: source-in; mask-image: linear-gradient(#0000, #000 7%, #000 93%, #0000), linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000); mask-composite: intersect; }
+  .quick .qk-req { margin-top: 14px; }
 }
 @media (min-width: 1600px) { .quick { max-width: 1240px; margin-inline: auto; } }
 /* 상품 카드: 시안처럼 가로로 넓은 사진(535×380) */
@@ -523,3 +516,7 @@ input[type=file]::file-selector-button { min-height: 38px; margin-right: 10px; p
 @media (min-width: 960px) { .card { padding: 6px 6px 15px; } }
 /* 휴대폰 맨 위 하늘: 시안처럼 분홍에서 시작 */
 @media (max-width: 799px) { body::after { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 150px; background: linear-gradient(#ffd6e8 0 35%, rgba(255, 214, 232, 0)); pointer-events: none; } }
+/* 자랑왕 카드를 뺀 뒤(2026-12-31): 시크왕이 마지막 그림이라 아래쪽을 배경에 녹인다 */
+@media (max-width: 699px) { .sc-king .sc-art { -webkit-mask-image: linear-gradient(#000 94%, #0000); mask-image: linear-gradient(#000 94%, #0000); } }
+/* 태블릿 세로: 반 칸이면 글자가 아이콘에 붙어서 한 줄에 하나씩 */
+@media (min-width: 700px) and (max-width: 959px) { .sc-queue, .sc-king { grid-column: 1 / -1; } .sc-king { margin-top: 0; } }
