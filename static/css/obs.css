@@ -1087,3 +1087,19 @@ body.obs-side .side .draw:not(.draw-center) .draw-count { background: #ffd1e4; c
 .alert-progress { background: #ffe0ed; }
 .alert-progress i { background: linear-gradient(90deg, #ff9fc8, #ee5f9d); }
 .alert .alert-note { background: #e6f7e0; color: #3d6c33; }
+
+/* ===== 2026-12-31 고객 요청: 왼쪽 위 상품 카드(신상·상품)도 순번표와 한 세트로. 크기·자리·글자 위치는 기존 그대로, 색과 장식만 바꾼다 ===== */
+.obs-sign { --pop: 'ONE Mobile POP', 'Jua', var(--f); background: linear-gradient(180deg, #ffd6e8 0%, #ffe8f2 45%, #fff0f7 100%); color: #5b3b4c; box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px #f7a9cb, 0 18px 30px -16px rgba(120, 40, 80, .6); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.obs-sign::before, .obs-sign::after { content: none; }
+/* 이름표: 시안의 '지금 차례' 분홍 칸 */
+.obs-sign .sign-label { width: max-content; margin: -7px auto 5px; padding: 6px 16px 6px 11px; border-radius: 15px; background: #d6457f; box-shadow: 0 0 0 2.5px #fff; color: #fff; font: 400 17px/1 var(--pop); }
+.obs-sign .sign-label::before { width: 19px; height: 17px; background-image: url(/luckywish-pastel-preview/static/img/ps/heart.webp); }
+.obs-sign .sign-label[hidden] { display: none; }
+.obs-sign .sign-img { border-radius: 18px; background: #fffafd; box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px #f9b9d5; }
+.obs-sign .sign-name { font-family: var(--pop); font-weight: 400; color: #4b3844; }
+.obs-sign .sign-price { font-family: var(--pop); font-weight: 400; color: #d9437f; }
+.obs-sign .sign-clock { background: #dff4d8; box-shadow: inset 0 0 0 2px #a9d79f; color: #35632b; }
+.obs-sign .sign-dots i { background: #f7c3da; }
+.obs-sign .sign-dots i.on { background: #d6457f; }
+/* 금색 모서리 자리에 시안의 리본·체리·하트·민트 리본 */
+.obs-sign > .lw-corners { inset: -22px -20px -20px; background: url(/luckywish-pastel-preview/static/img/ps/bow-gingham.webp) 0 0 / 72px auto no-repeat, url(/luckywish-pastel-preview/static/img/ps/cherry.webp) 100% 4px / 54px auto no-repeat, url(/luckywish-pastel-preview/static/img/ps/heart.webp) 4px 100% / 40px auto no-repeat, url(/luckywish-pastel-preview/static/img/ps/bow-mint.webp) 100% 100% / 60px auto no-repeat; filter: drop-shadow(0 3px 4px rgba(120, 40, 80, .25)); }
