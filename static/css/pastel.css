@@ -520,3 +520,5 @@ input[type=file]::file-selector-button { min-height: 38px; margin-right: 10px; p
 @media (max-width: 699px) { .sc-king .sc-art { -webkit-mask-image: linear-gradient(#000 94%, #0000); mask-image: linear-gradient(#000 94%, #0000); } }
 /* 태블릿 세로: 반 칸이면 글자가 아이콘에 붙어서 한 줄에 하나씩 */
 @media (min-width: 700px) and (max-width: 959px) { .sc-queue, .sc-king { grid-column: 1 / -1; } .sc-king { margin-top: 0; } }
+/* 내 리뷰: 수정·삭제 버튼이 붙지 않게 */
+.review-delete-form { margin-top: 10px; }
